@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            padding-top: 74px;
+        }
+        .border-top-vermelha {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #dc3545;
+            z-index: 1030;
+        }
+        .linha-vermelha {
+            border-top: 3px solid #dc3545;
+            opacity: 1;
+        }
+        .hero {
+            background: url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=1200') center center/cover;
+            height: 90vh;
+            color: white;
+        }
+        .hero-overlay {
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .card {
+            transition: .3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 60px;
+            font-size: 30px;
+            z-index: 999;
+            text-decoration: none;
+        }
+        .carousel-img {
+            height: 450px;
+            object-fit: cover;
+            width: 100%;
+        }
+        footer {
+            background: #212529;
+            color: white;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow" style="background-color: #e3f2fd;">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <i class="bi bi-scissors"></i> Barbearia Premium
+        </a>
+        <div class="d-flex order-lg-last ms-2">
+            <button class="btn btn-sm btn-danger fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#modalLogin">
+                <i class="bi bi-lock-fill me-1"></i>Painel
+            </button>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                <li class="nav-item"><a class="nav-link" href="#menu-servicos">Serviços</a></li>
+                <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+                <li class="nav-item"><a class="nav-link" href="#agendamento">Agendar</a></li>
+                <li class="nav-item"><a class="nav-link" href="#localizacao">Localização</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="border-top-vermelha"></div>
+
+<section id="inicio" class="hero">
+    <div class="hero-overlay">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Barbearia Premium</h1>
+            <p class="lead mb-4">Cortes modernos, barba impecável e atendimento exclusivo.</p>
+            <a href="#agendamento" class="btn btn-warning btn-lg me-2">Agendar Horário</a>
+            <a href="#menu-servicos" class="btn btn-outline-light btn-lg">Ver Serviços</a>
+        </div>
+    </div>
+</section>
+
+<section id="sobre" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Sobre Nós</h2>
+        <p class="text-center fs-5">
+            Nossa barbearia oferece uma experiência completa, unindo tradição, conforto e estilo. Trabalhamos com profissionais qualificados para entregar o melhor atendimento aos nossos clientes.
+        </p>
+    </div>
+</section>
+
+<section class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4"><h2>+1500</h2><p>Clientes Atendidos</p></div>
+            <div class="col-md-4"><h2>10+</h2><p>Anos de Experiência</p></div>
+            <div class="col-md-4"><h2>4.9 ★</h2><p>Avaliação Média</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="menu-servicos" class="py-5 bg-dark text-white" style="background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200') center center/cover;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-danger text-uppercase fw-bold" style="letter-spacing: 2px;">Tabela de Preços</span>
+            <h2 class="display-4 fw-bold mt-2" style="font-family: 'Georgia', serif;">Nosso Menu</h2>
+            <div class="mx-auto bg-danger" style="width: 60px; height: 3px;"></div>
+        </div>
+        <div class="row g-5">
+            <div class="col-md-6">
+                <h3 class="h4 text-danger mb-4 pb-2 border-bottom border-danger fw-bold">
+                    <i class="bi bi-scissors me-2"></i> Cabelo
+                </h3>
+                <div class="d-flex flex-column gap-4">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0">Corte Tradicional</h5>
+                            <span class="text-danger fw-bold">R$ 35,00</span>
+                        </div>
+                        <p class="text-white-50 small mb-0">Corte na tesoura ou máquina, lavado e finalizado com pomada.</p>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0">Corte Degradê / Fade</h5>
+                            <span class="text-danger fw-bold">R$ 40,00</span>
+                        </div>
+                        <p class="text-white-50 small mb-0">As laterais raspadas com transição suave e moderna.</p>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0">Pezinho (Acabamento)</h5>
+                            <span class="text-danger fw-bold">R$ 15,00</span>
+                        </div>
+                        <p class="text-white-50 small mb-0">Alinhamento do contorno do cabelo com navalha.</p>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0">Platinado / Nevou</h5>
+                            <span class="text-danger fw-bold">R$ 90,00</span>
+                        </div>
+                        <p class="text-white-50 small mb-0">Descoloração global premium com proteção do couro cabeludo.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="h4 text-danger mb-4 pb-2 border-bottom border-danger fw-bold">
+                    <i class="bi bi-person-bounding-box me-2"></i> Barba & Cuidados
+                </h3>
+                <div class="d-flex flex-column gap-4">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0">Barba Simples</h5>
+                            <span class="text-danger fw-bold">R$ 25,00</span>
+                        </div>
+                        <p class="text-white-50 small mb-0">Aparada e desenhada com máquina e shaver.</p>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0">Barboterapia Premium</h5>
+                            <span class="text-danger fw-bold">R$ 40,00</span>
+                        </div>
+                        <p class="text-white-50 small mb-0">Barba feita à navalha com óleo, massagem e toalha quente.</p>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0">Sobrancelha na Navalha</h5>
+                            <span class="text-danger fw-bold">R$ 15,00</span>
+                        </div>
+                        <p class="text-white-50 small mb-0">Limpeza e alinhamento do design das sobrancelhas.</p>
+                    </div>
+                    <div class="p-3 bg-secondary bg-opacity-25 rounded border-start border-danger border-3">
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h5 class="fw-bold mb-0 text-warning"><i class="bi bi-star-fill me-1"></i> Combo Premium</h5>
+                            <span class="text-warning fw-bold">R$ 65,00</span>
+                        </div>
+                        <p class="text-light small mb-0 mt-1">Corte de Cabelo + Barboterapia Completa com Toalha Quente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="galeria" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Galeria</h2>
+        <div id="carouselBarbearia" class="carousel slide shadow rounded" data-bs-ride="carousel" data-bs-interval="3000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselBarbearia" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carouselBarbearia" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carouselBarbearia" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?q=80&w=1200" class="d-block w-100 carousel-img" alt="Corte Masculino">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                        <h3>Corte Masculino</h3>
+                        <p>Estilo e personalidade para você.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200" class="d-block w-100 carousel-img" alt="Barba">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                        <h3>Barba Premium</h3>
+                        <p>Acabamento profissional.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1521498542256-5aeb47ba2b36?q=80&w=1200" class="d-block w-100 carousel-img" alt="Ambiente">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                        <h3>Ambiente Moderno</h3>
+                        <p>Conforto e qualidade para nossos clientes.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselBarbearia" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselBarbearia" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Avaliações dos Clientes</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4"><div class="card shadow"><div class="card-body">⭐⭐⭐⭐⭐<p class="mt-2">Excelente atendimento e ambiente muito agradável.</p><strong>João Silva</strong></div></div></div>
+            <div class="col-md-4 mb-4"><div class="card shadow"><div class="card-body">⭐⭐⭐⭐⭐<p class="mt-2">Melhor corte que já fiz.</p><strong>Pedro Santos</strong></div></div></div>
+            <div class="col-md-4 mb-4"><div class="card shadow"><div class="card-body">⭐⭐⭐⭐⭐<p class="mt-2">Atendimento profissional e rápido.</p><strong>Carlos Oliveira</strong></div></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="agendamento" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Agende seu Horário</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <form id="formAgendamento" onsubmit="salvarAgendamento(event)">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nome Completo</label>
+                        <input type="text" id="agendaNome" class="form-control" required placeholder="Digite seu nome">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Escolha o Serviço</label>
+                            <select id="agendaServico" class="form-select" required>
+                                <option value="" selected disabled>Selecione...</option>
+                                <option value="Corte Tradicional">Corte Tradicional (R$ 35,00)</option>
+                                <option value="Corte Degradê">Corte Degradê / Fade (R$ 40,00)</option>
+                                <option value="Barba Simples">Barba Simples (R$ 25,00)</option>
+                                <option value="Barboterapia Premium">Barboterapia Premium (R$ 40,00)</option>
+                                <option value="Combo Premium">Combo Premium (R$ 65,00)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Escolha o Barbeiro</label>
+                            <select id="agendaBarbeiro" class="form-select" required>
+                                <option value="" selected disabled>Selecione...</option>
+                                <option value="Carlos">Carlos</option>
+                                <option value="Mateus">Mateus</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Data</label>
+                            <input type="date" id="agendaData" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Horário</label>
+                            <input type="time" id="agendaHora" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100 fw-bold py-2 mt-2">Confirmar Agendamento</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="localizacao" class="py-5 bg-light">
+    <div class="container">
+        <hr class="linha-vermelha my-5">
+        <h2 class="text-center mb-5">Localização</h2>
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="ratio ratio-16x9 shadow rounded overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122841.48805988117!2d-47.96214539126462!3d-15.798150494494916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3d186dd73333%3A0x9917f1efec2ecb6!2sBras%C3%ADlia%2C%20DF!5e0!3m2!1spt-BR!2sbr!4v1718035000000!5m2!1spt-BR!2sbr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="modalLogin" tabindex="-1" aria-labelledby="modalLoginLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold" id="modalLoginLabel"><i class="bi bi-lock me-2 text-danger"></i>Área Administrativa</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label for="usuario" class="form-label fw-bold">Usuário</label>
+                    <input type="text" id="usuario" class="form-control" placeholder="Digite seu usuário">
+                </div>
+                <div class="mb-3">
+                    <label for="senha" class="form-label fw-bold">Senha</label>
+                    <input type="password" id="senha" class="form-control" placeholder="Digite sua senha">
+                </div>
+                <div id="mensagem-erro" class="text-danger small mb-3 fw-bold" style="display: none;">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Usuário ou senha incorretos!
+                </div>
+                <button onclick="login()" class="btn btn-danger w-100 fw-bold">
+                    Entrar no Painel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container text-center">
+        <h4>Barbearia Premium</h4>
+        <p><i class="bi bi-geo-alt"></i> Brasília - DF</p>
+        <p><i class="bi bi-telephone"></i> (61) 99999-9999</p>
+        <div class="mb-3">
+            <a href="#" class="text-white fs-4 me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+        </div>
+        <p>© 2026 - Todos os direitos reservados</p>
+        <p class="mb-0 mt-3">
+            <a href="#" data-bs-toggle="modal" data-bs-target="#modalLogin" class="text-secondary text-decoration-none small opacity-50">
+                <i class="bi bi-shield-lock"></i> Acesso Restrito do Administrador
+            </a>
+        </p>
+    </div>
+</footer>
+
+<a href="https://wa.me/5561999999999" target="_blank" class="whatsapp-float">
+    <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function login() {
+    var usuarioDigitado = document.getElementById('usuario').value;
+    var senhaDigitada = document.getElementById('senha').value;
+    var usuarioCorreto = "admin";
+    var senhaCorreta = "1234";
+
+    if (usuarioDigitado === usuarioCorreto && senhaDigitada === senhaCorreta) {
+        window.location.href = "backend/dashboard.html";
+    } else {
+        document.getElementById('mensagem-erro').style.display = 'block';
+    }
+}
+
+function salvarAgendamento(event) {
+    event.preventDefault();
+    
+    var novoAgendamento = {
+        id: Date.now(),
+        nome: document.getElementById('agendaNome').value,
+        servico: document.getElementById('agendaServico').value,
+        barbeiro: document.getElementById('agendaBarbeiro').value,
+        data: document.getElementById('agendaData').value,
+        hora: document.getElementById('agendaHora').value
+    };
+
+    var agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+    agendamentos.push(novoAgendamento);
+    localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+
+    alert('Horário agendado com sucesso! O administrador já pode ver no painel.');
+    document.getElementById('formAgendamento').reset();
+}
+</script>
+
+</body>
+</html>
