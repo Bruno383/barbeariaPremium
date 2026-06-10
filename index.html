@@ -68,6 +68,14 @@
             color: white;
             padding: 30px 0;
         }
+        /* Estilos customizados para a nova grade de horários */
+        .btn-hora {
+            transition: all 0.2s ease;
+        }
+        .btn-dia {
+            transition: all 0.2s ease;
+            min-width: 120px;
+        }
     </style>
 </head>
 <body>
@@ -292,16 +300,21 @@
                             </select>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-bold">Data</label>
-                            <input type="date" id="agendaData" class="form-control" required>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-bold">Horário</label>
-                            <input type="time" id="agendaHora" class="form-control" required>
-                        </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold d-block text-center text-md-start">1. Selecione o Dia</label>
+                        <input type="hidden" id="agendaData" required>
+                        <div class="d-flex gap-3 justify-content-center" id="botoesCalendario">
+                            </div>
                     </div>
+
+                    <div class="mb-4 d-none" id="containerHorarios">
+                        <label class="form-label fw-bold d-block text-center text-md-start">2. Escolha um Horário Disponível</label>
+                        <input type="hidden" id="agendaHora" required>
+                        <div class="row row-cols-3 row-cols-md-4 g-2 justify-content-center" id="gradeHorarios">
+                            </div>
+                    </div>
+
                     <button type="submit" class="btn btn-dark w-100 fw-bold py-2 mt-2">Confirmar Agendamento</button>
                 </form>
             </div>
@@ -388,24 +401,145 @@ function login() {
     }
 }
 
+// Inicializa a interface visual de agendamento na carga da página
+window.onload = function() {
+    gerarCalendarioVisual();
+};
+
+function gerarCalendarioVisual() {
+    var hoje = new Date();
+    var amanha = new Date();
+    amanha.setDate(hoje.getDate() + 1);
+
+    var dias = [
+        { nome: 'Hoje', data: formatarDataISO(hoje), tela: formatarDataTela(hoje) },
+        { nome: 'Amanhã', data: formatarDataISO(amanha), tela: formatarDataTela(amanha) }
+    ];
+
+    var container = document.getElementById('botoesCalendario');
+    container.innerHTML = '';
+
+    dias.forEach(function(dia) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-outline-dark p-3 text-center flex-fill shadow-sm btn-dia';
+        btn.innerHTML = '<span class="d-block small fw-bold text-uppercase text-muted">' + dia.nome + '</span>' +
+                        '<span class="fs-5 fw-bold text-danger">' + dia.tela + '</span>';
+        
+        btn.onclick = function() {
+            // Alterna o estilo visual do botão selecionado
+            var botoes = container.querySelectorAll('button');
+            botoes.forEach(function(b) { b.classList.replace('btn-dark', 'btn-outline-dark'); });
+            btn.classList.replace('btn-outline-dark', 'btn-dark');
+            
+            // Grava a data escolhida no input oculto
+            document.getElementById('agendaData').value = dia.data;
+            
+            // Reseta a escolha anterior de horário
+            document.getElementById('agendaHora').value = '';
+            
+            // Carrega dinamicamente a grade de horários livres
+            carregarGradeHorarios(dia.data);
+        };
+        container.appendChild(btn);
+    });
+}
+
+function carregarGradeHorarios(dataSelecionada) {
+    var container = document.getElementById('containerHorarios');
+    var grade = document.getElementById('gradeHorarios');
+    
+    container.classList.remove('d-none');
+    grade.innerHTML = '';
+
+    // Carrega horários configurados do admin ou adota o padrão estruturado
+    var configurados = JSON.parse(localStorage.getItem('horarios_configurados')) || ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"];
+    var agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+    // Mapeia os horários ocupados para a data selecionada
+    var ocupados = agendamentos
+        .filter(function(a) { return a.data === dataSelecionada; })
+        .map(function(a) { return a.hora; });
+
+    // Isola os horários que estão disponíveis
+    var disponiveis = configurados.filter(function(h) { return !ocupados.includes(h); });
+
+    if (disponiveis.length === 0) {
+        grade.innerHTML = '<div class="col-12 text-center text-muted py-3"><i class="bi bi-calendar-x me-1"></i>Nenhum horário disponível para este dia.</div>';
+        return;
+    }
+
+    // Renderiza cada horário em blocos clicáveis
+    disponiveis.forEach(function(hora) {
+        var col = document.createElement('div');
+        col.className = 'col';
+        
+        var btnHora = document.createElement('button');
+        btnHora.type = 'button';
+        btnHora.className = 'btn btn-outline-danger w-100 fw-bold py-2 shadow-sm btn-hora';
+        btnHora.innerText = hora;
+
+        btnHora.onclick = function() {
+            var todosBotoesHora = grade.querySelectorAll('button');
+            todosBotoesHora.forEach(function(b) { b.classList.replace('btn-danger', 'btn-outline-danger'); });
+            
+            btnHora.classList.replace('btn-outline-danger', 'btn-danger');
+            document.getElementById('agendaHora').value = hora;
+        };
+
+        col.appendChild(btnHora);
+        grade.appendChild(col);
+    });
+}
+
 function salvarAgendamento(event) {
     event.preventDefault();
+    
+    var data = document.getElementById('agendaData').value;
+    var hora = document.getElementById('agendaHora').value;
+
+    if (!data) {
+        alert('Por favor, selecione o dia desejado!');
+        return;
+    }
+    if (!hora) {
+        alert('Por favor, selecione um horário disponível na lista!');
+        return;
+    }
     
     var novoAgendamento = {
         id: Date.now(),
         nome: document.getElementById('agendaNome').value,
         servico: document.getElementById('agendaServico').value,
         barbeiro: document.getElementById('agendaBarbeiro').value,
-        data: document.getElementById('agendaData').value,
-        hora: document.getElementById('agendaHora').value
+        data: data,
+        hora: hora
     };
 
     var agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
     agendamentos.push(novoAgendamento);
     localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
 
-    alert('Horário agendado com sucesso! O administrador já pode ver no painel.');
+    alert('Horário agendado com sucesso! O administrador já pode visualizar no painel.');
+    
+    // Limpa o formulário e atualiza o estado visual
     document.getElementById('formAgendamento').reset();
+    document.getElementById('containerHorarios').classBreak = containerHorarios.classList.add('d-none');
+    gerarCalendarioVisual();
+}
+
+// Funções utilitárias de tratamento de tempo
+function formatarDataISO(dataObj) {
+    var ano = dataObj.getFullYear();
+    var mes = String(dataObj.getMonth() + 1).padStart(2, '0');
+    var dia = String(dataObj.getDate()).padStart(2, '0');
+    return ano + '-' + mes + '-' + dia;
+}
+
+function formatarDataTela(dataObj) {
+    var dia = String(dataObj.getDate()).padStart(2, '0');
+    var mes = String(dataObj.getMonth() + 1).padStart(2, '0');
+    return dia + '/' + mes;
 }
 </script>
 
